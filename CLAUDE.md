@@ -122,7 +122,8 @@ $env:PATH="C:\Windows\System32;C:\Windows"; dist\RedDL\RedDL.exe --selftest "$en
   github.com/login/device). Si GCM répond « user interactivity has been disabled », lancer avec
   `GCM_INTERACTIVE=always` et `GIT_TERMINAL_PROMPT=1`.
 - `publish.py` récupère le jeton via `git credential fill` (username titi070).
-- Commits : messages en français ; terminer par la ligne `Co-Authored-By` demandée par l'outil.
+- Commits : messages en français. **titi070 doit être le seul auteur** : ne jamais ajouter de ligne
+  `Co-Authored-By` (ni aucune mention de Claude) dans les messages de commit, de tag ou de Release.
 
 ## Pièges déjà rencontrés
 
