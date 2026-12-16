@@ -18,7 +18,7 @@ from pathlib import Path
 from PySide6.QtCore import QThread, Signal
 
 from . import GITHUB_REPO, __version__
-from .config import FROZEN
+from .config import APP_DIR, FROZEN
 
 API_LATEST = f"https://api.github.com/repos/{GITHUB_REPO}/releases/latest"
 RELEASES_PAGE = f"https://github.com/{GITHUB_REPO}/releases"
@@ -63,11 +63,19 @@ def check() -> dict | None:
     }
 
 
+def installer_args() -> list[str]:
+    """Arguments du setup : même dossier et même mode qu'aujourd'hui, sans nouveau raccourci Bureau."""
+    pf = [os.environ.get(k, "") for k in ("ProgramFiles", "ProgramW6432", "ProgramFiles(x86)")]
+    here = str(APP_DIR).lower()
+    all_users = any(p and here.startswith(p.lower().rstrip("\\") + "\\") for p in pf)
+    return ["/SILENT", "/SUPPRESSMSGBOXES", "/NORESTART", "/CLOSEAPPLICATIONS", "/RESTARTAPP=1",
+            "/ALLUSERS" if all_users else "/CURRENTUSER", f"/DIR={APP_DIR}", "/MERGETASKS=!desktopicon"]
+
+
 def launch_installer(path: str):
-    """Lance le setup en silencieux ; il ferme RedDL, s'installe et le relance (/RESTARTAPP=1)."""
+    """Lance le setup en silencieux ; il ferme RedDL, s'installe au même endroit et le relance."""
     flags = 0x00000008 | 0x00000200  # DETACHED_PROCESS | CREATE_NEW_PROCESS_GROUP
-    subprocess.Popen([path, "/SILENT", "/SUPPRESSMSGBOXES", "/NORESTART", "/CLOSEAPPLICATIONS",
-                      "/RESTARTAPP=1"], creationflags=flags, close_fds=True)
+    subprocess.Popen([path, *installer_args()], creationflags=flags, close_fds=True)
 
 
 class CheckWorker(QThread):
