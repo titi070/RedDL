@@ -1,0 +1,37 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "RedDL : installer l'environnement (.venv)",
+            "type": "shell",
+            "command": "${workspaceFolder}\\installer.bat",
+            "problemMatcher": []
+        },
+        {
+            "label": "RedDL : lancer",
+            "type": "shell",
+            "command": "${workspaceFolder}\\.venv\\Scripts\\python.exe -m reddl",
+            "problemMatcher": []
+        },
+        {
+            "label": "RedDL : autotest",
+            "type": "shell",
+            "command": "${workspaceFolder}\\.venv\\Scripts\\python.exe -m reddl --selftest $env:TEMP\\reddl-selftest; Get-Content $env:TEMP\\reddl-selftest\\selftest.txt -Encoding UTF8",
+            "options": { "shell": { "executable": "powershell.exe", "args": ["-NoProfile", "-Command"] } },
+            "problemMatcher": []
+        },
+        {
+            "label": "RedDL : construire l'installateur",
+            "type": "shell",
+            "command": "${workspaceFolder}\\.venv\\Scripts\\python.exe build.py",
+            "group": { "kind": "build", "isDefault": true },
+            "problemMatcher": []
+        },
+        {
+            "label": "RedDL : publier la version sur GitHub",
+            "type": "shell",
+            "command": "${workspaceFolder}\\.venv\\Scripts\\python.exe publish.py",
+            "problemMatcher": []
+        }
+    ]
+}

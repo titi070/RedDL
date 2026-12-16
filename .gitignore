@@ -7,7 +7,6 @@ __pycache__/
 build/
 dist/
 
-# Divers
+# Divers (.vscode est versionné : lancement, tâches et extensions du projet)
 *.log
-.vscode/
 .idea/

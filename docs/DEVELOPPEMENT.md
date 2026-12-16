@@ -17,11 +17,13 @@ Les utilisateurs finaux n'ont besoin d'**aucun** de ces outils : tout est inclus
 ```bat
 git clone https://github.com/titi070/RedDL.git
 cd RedDL
-installer.bat          :: crée .venv et installe PySide6 + yt-dlp (requirements.txt)
+installer.bat          :: crée .venv : PySide6, yt-dlp et PyInstaller (requirements-dev.txt)
 RedDL.bat              :: lance l'application
 ```
 
-ou, dans un terminal : `.venv\Scripts\python.exe -m reddl`.
+ou, dans un terminal : `.venv\Scripts\python.exe -m reddl`. Dans VS Code : **F5** (lancement/débogage) et
+*Terminal › Exécuter la tâche* (installer, lancer, autotest, construire, publier). Le contexte complet du
+projet (choix techniques, pièges connus, comptes) est dans [`CLAUDE.md`](../CLAUDE.md).
 
 Autotest sans interface (analyse + téléchargement MP3 et MP4 d'une vidéo de 19 s) :
 
@@ -33,7 +35,6 @@ type %TEMP%\reddl-test\selftest.txt
 ## Construire l'installateur
 
 ```bat
-.venv\Scripts\python.exe -m pip install pyinstaller
 .venv\Scripts\python.exe build.py
 ```
 

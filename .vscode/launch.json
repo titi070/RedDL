@@ -1,0 +1,22 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "RedDL",
+            "type": "debugpy",
+            "request": "launch",
+            "module": "reddl",
+            "cwd": "${workspaceFolder}",
+            "justMyCode": true
+        },
+        {
+            "name": "RedDL — autotest (--selftest)",
+            "type": "debugpy",
+            "request": "launch",
+            "module": "reddl",
+            "args": ["--selftest", "${env:TEMP}\\reddl-selftest"],
+            "cwd": "${workspaceFolder}",
+            "console": "integratedTerminal"
+        }
+    ]
+}

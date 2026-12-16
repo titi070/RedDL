@@ -1,0 +1,3 @@
+# Outils de construction (machine de développement uniquement)
+-r requirements.txt
+pyinstaller>=6.16
