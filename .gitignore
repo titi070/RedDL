@@ -1,0 +1,13 @@
+# Environnement Python
+.venv/
+__pycache__/
+*.py[cod]
+
+# Sorties de build.py (le setup est publié dans les Releases GitHub, pas dans le dépôt)
+build/
+dist/
+
+# Divers
+*.log
+.vscode/
+.idea/
